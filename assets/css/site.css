@@ -270,3 +270,9 @@ textarea.in{min-height:120px;resize:vertical}
 .totop{position:fixed;right:24px;bottom:24px;width:52px;height:52px;display:flex;align-items:center;justify-content:center;background:var(--dark);border:1px solid var(--gold);z-index:50;text-decoration:none;opacity:0;pointer-events:none;transition:opacity .25s}
 .totop.show{opacity:1;pointer-events:auto}
 @media (max-width:600px){.totop{right:16px;bottom:16px;width:48px;height:48px}}
+
+/* Mobile homepage: only hero, basketball band, "Ready to start?" (up to 768px) */
+@media (max-width:768px){
+  .m-hide{display:none!important}
+  .bball-sec{padding-bottom:0!important}
+}
