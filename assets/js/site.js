@@ -28,6 +28,28 @@
     window.matchMedia('(min-width: 961px)').addEventListener('change', function (m) { if (m.matches) setOpen(false); });
   }
 
+  /* ---------- Mobile: homepage sections hidden at <=768px ----------
+     Training and Blueprints aren't shown on the mobile homepage, so on small
+     screens their menu links (and old /#train, /#blueprints links) go to Pricing. */
+  var mobile = window.matchMedia('(max-width: 768px)');
+  var mobileMap = { '/#train': '/pricing#pt', '/#blueprints': '/pricing#blueprints' };
+  var navLinks = [].slice.call(document.querySelectorAll('#site-nav a[href]')).filter(function (a) {
+    return mobileMap[a.getAttribute('href')];
+  });
+  navLinks.forEach(function (a) { a.setAttribute('data-desktop-href', a.getAttribute('href')); });
+  var syncNav = function () {
+    navLinks.forEach(function (a) {
+      var d = a.getAttribute('data-desktop-href');
+      a.setAttribute('href', mobile.matches ? mobileMap[d] : d);
+    });
+  };
+  syncNav();
+  mobile.addEventListener('change', syncNav);
+  var isHome = location.pathname === '/' || location.pathname === '/index.html';
+  if (isHome && mobile.matches && mobileMap['/' + location.hash]) {
+    location.replace(mobileMap['/' + location.hash]);
+  }
+
   /* ---------- Back to top ---------- */
   var tt = document.querySelector('.totop');
   if (tt) {
