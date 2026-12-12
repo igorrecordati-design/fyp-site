@@ -270,3 +270,31 @@ textarea.in{min-height:120px;resize:vertical}
 .totop{position:fixed;right:24px;bottom:24px;width:52px;height:52px;display:flex;align-items:center;justify-content:center;background:var(--dark);border:1px solid var(--gold);z-index:50;text-decoration:none;opacity:0;pointer-events:none;transition:opacity .25s}
 .totop.show{opacity:1;pointer-events:auto}
 @media (max-width:600px){.totop{right:16px;bottom:16px;width:48px;height:48px}}
+
+/* Reviews carousel ("Trusted by athletes") */
+.rv{background:var(--alt);padding:104px 0}
+.bball-sec+.rv{padding-top:0}
+.rv-nav{display:flex;gap:10px}
+.rv-nav button{width:48px;height:48px;padding:0;border:1px solid var(--dark);background:var(--white);color:var(--dark);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s,color .2s}
+.rv-nav button:hover{background:var(--dark);color:var(--gold)}
+.rv-track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;margin:40px -40px 0;padding:0 40px 16px;scroll-padding-inline:40px;scrollbar-width:thin;overscroll-behavior-x:contain}
+.rv-card{flex:0 0 360px;scroll-snap-align:start;background:var(--white);display:flex;flex-direction:column;min-width:0;margin:0}
+.rv-card img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.rv-body{padding:24px 24px 28px;display:flex;flex-direction:column;justify-content:space-between;gap:20px;flex:1}
+.rv-body blockquote{margin:0;font-size:16px;line-height:1.6;color:var(--body)}
+.rv-name{font-family:var(--f-head);font-size:30px;line-height:1;color:var(--text)}
+.rv-role{font-family:var(--f-cond);font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:var(--gold-dkr);margin-top:6px}
+@media (max-width:768px){
+  .rv,.bball-sec+.rv{padding:72px 0}
+  .rv-track{margin-top:32px;gap:14px}
+  .rv-card{flex-basis:80vw}
+  .rv-card img{aspect-ratio:1/1}
+  .rv-nav button{width:44px;height:44px}
+}
+@media (max-width:600px){.rv-track{margin-left:-20px;margin-right:-20px;padding-left:20px;padding-right:20px;scroll-padding-inline:20px}}
+
+/* Mobile homepage: only hero, basketball band, reviews, "Ready to start?" (up to 768px) */
+@media (max-width:768px){
+  .m-hide{display:none!important}
+  .bball-sec{padding-bottom:0!important}
+}
