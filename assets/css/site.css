@@ -279,7 +279,7 @@ textarea.in{min-height:120px;resize:vertical}
 .rv-nav button:hover{background:var(--dark);color:var(--gold)}
 .rv-track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;margin:40px -40px 0;padding:0 40px 16px;scroll-padding-inline:40px;scrollbar-width:thin;overscroll-behavior-x:contain}
 .rv-card{flex:0 0 360px;scroll-snap-align:start;background:var(--white);display:flex;flex-direction:column;min-width:0;margin:0}
-.rv-card img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.rv-card img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center top}
 .rv-body{padding:24px 24px 28px;display:flex;flex-direction:column;justify-content:space-between;gap:20px;flex:1}
 .rv-body blockquote{margin:0;font-size:16px;line-height:1.6;color:var(--body)}
 .rv-name{font-family:var(--f-head);font-size:30px;line-height:1;color:var(--text)}
@@ -288,7 +288,6 @@ textarea.in{min-height:120px;resize:vertical}
   .rv,.bball-sec+.rv{padding:72px 0}
   .rv-track{margin-top:32px;gap:14px}
   .rv-card{flex-basis:80vw}
-  .rv-card img{aspect-ratio:1/1}
   .rv-nav button{width:44px;height:44px}
 }
 @media (max-width:600px){.rv-track{margin-left:-20px;margin-right:-20px;padding-left:20px;padding-right:20px;scroll-padding-inline:20px}}
