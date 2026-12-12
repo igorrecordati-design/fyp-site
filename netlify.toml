@@ -1,6 +1,7 @@
 [build]
   publish = "."
-  command = ""
+  # Stamps site.css / site.js links with a content hash (?v=...) on every deploy.
+  command = "node scripts/version-assets.mjs"
 
 [build.environment]
   NODE_VERSION = "20"
@@ -26,14 +27,14 @@
   status = 301
   force = true
 
+# Caching: no file here changes name when its content changes, so nothing gets
+# a long cache. Browsers keep a copy but check with Netlify (a quick 304) before
+# reusing it, so HTML, CSS, JS and images are fresh right after every deploy.
+# CSS/JS links also carry ?v=<content hash> (see scripts/version-assets.mjs).
 [[headers]]
   for = "/*"
   [headers.values]
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     X-Frame-Options = "SAMEORIGIN"
-
-[[headers]]
-  for = "/assets/*"
-  [headers.values]
-    Cache-Control = "public, max-age=604800"
+    Cache-Control = "public, max-age=0, must-revalidate"
