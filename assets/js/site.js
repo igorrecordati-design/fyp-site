@@ -50,6 +50,27 @@
     location.replace(mobileMap['/' + location.hash]);
   }
 
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* ---------- Reviews carousel ---------- */
+  var rvTrack = document.querySelector('.rv-track');
+  if (rvTrack) {
+    var rvStep = function (dir) {
+      var card = rvTrack.querySelector('.rv-card');
+      var gap = parseFloat(getComputedStyle(rvTrack).columnGap) || 0;
+      var w = card ? card.getBoundingClientRect().width + gap : 300;
+      rvTrack.scrollBy({ left: dir * w, behavior: reduce.matches ? 'auto' : 'smooth' });
+    };
+    var rvPrev = document.querySelector('.rv-prev');
+    var rvNext = document.querySelector('.rv-next');
+    if (rvPrev) rvPrev.addEventListener('click', function () { rvStep(-1); });
+    if (rvNext) rvNext.addEventListener('click', function () { rvStep(1); });
+    rvTrack.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); rvStep(1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); rvStep(-1); }
+    });
+  }
+
   /* ---------- Back to top ---------- */
   var tt = document.querySelector('.totop');
   if (tt) {
@@ -63,7 +84,6 @@
      visitor hasn't asked for reduced motion, and only while the video is on screen.
      With reduced motion (or no JS) the poster image is shown instead. */
   var videos = [].slice.call(document.querySelectorAll('video.bg-video'));
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   var tryPlay = function (v) { v.muted = true; var p = v.play(); if (p && p.catch) p.catch(function () {}); };
   if (videos.length) {
     var visible = new Set();
@@ -139,14 +159,15 @@
   /* ---------- Application form ---------- */
   var app = document.getElementById('application');
   if (app) {
+    /* /apply#pt, #online, #group, #basketball, #blueprints, #consult preselect
+       the program but leave the page at the top ("Growth occurs when you have
+       a plan."). Only /apply#form jumps straight to the form. */
     var keys = { pt: 'pt', online: 'online', group: 'group', basketball: 'basketball', blueprints: 'blueprints', consult: 'consult' };
     var fromHash = function () {
       var k = (location.hash || '').slice(1);
       if (keys[k]) {
         var r = document.getElementById('prog-' + k);
         if (r) r.checked = true;
-        var f = document.getElementById('form');
-        if (f) f.scrollIntoView();
       }
     };
     fromHash();
